@@ -2,6 +2,8 @@
 
 > *A 3D graphical representation of a maze using raycasting principles. A deep dive into mathematical rendering, software optimization, and low-level graphical programming in C.*
 
+![General Overview](./assets/readme/cub0.jpg)
+
 ## 💡 About The Project
 
 **cub3D** is a graphics project from the 42 School common core that challenges you to create a "realistic" 3D graphical representation from a 2D map. Inspired by the legendary 90s game *Wolfenstein 3D*, this project utilizes the MiniLibX library to render a first-person perspective maze.
@@ -27,10 +29,15 @@ Relying on high-level library functions to draw pixel-by-pixel (like `mlx_pixel_
 *   **Texture Mapping:** Wall textures (North, South, East, West) are read into memory. Based on where the ray hit the wall, the engine calculates the exact column of pixels to extract from the texture image and scale to the drawn wall height.
 
 ### 3. Rigorous Map Parsing
-Before any graphics are drawn, the program must securely parse the `.cub` configuration file:
+Before any graphics are drawn, the program must securely parse the `.cub` configuration file that looks like this:
+![Functional Map](./assets/readme/cub1.jpg)
+
 *   **Data Validation:** The parser extracts paths to the cardinal textures and the RGB colors for the floor and ceiling.
 
 *   **Map Integrity:** The 2D maze map is validated to ensure no gaps exist—the player must be completely enclosed by walls. This often requires algorithms like Flood Fill to verify the boundaries.
+
+If the map passed as argument is wrong is should display something similar to the following:
+![Wrong Map](./assets/readme/cub2.jpg)
 
 ---
 
